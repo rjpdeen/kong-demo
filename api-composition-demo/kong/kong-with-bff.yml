@@ -1,0 +1,79 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: simple-profile-demo
+    url: http://profile:5000/data
+    routes:
+      - name: simple-profile-demo-route
+        paths:
+          - /simple/profile
+        strip_path: true
+    plugins:
+      - name: request-transformer
+        config:
+          add:
+            headers:
+              - "X-Channel:web-frontend"
+              - "X-Demo-Scenario:simple-service"
+          append:
+            querystring:
+              - "demo:true"
+      - name: response-transformer
+        config:
+          add:
+            headers:
+              - "X-Gateway-Demo:kong-simple"
+              - "X-Kong-Variant:kong-with-bff"
+
+  - name: profile
+    url: http://profile:5000/data
+    routes:
+      - name: profile-route
+        paths:
+          - /profile
+        strip_path: true
+
+  - name: grades
+    url: http://grades:5000/data
+    routes:
+      - name: grades-route
+        paths:
+          - /grades
+        strip_path: true
+
+  - name: schedule
+    url: http://schedule:5000/data
+    routes:
+      - name: schedule-route
+        paths:
+          - /schedule
+        strip_path: true
+
+  - name: alerts
+    url: http://alerts:5000/data
+    routes:
+      - name: alerts-route
+        paths:
+          - /alerts
+        strip_path: true
+
+  - name: student-dashboard-bff
+    url: http://bff:5000/student-dashboard
+    routes:
+      - name: student-dashboard-bff-route
+        paths:
+          - /complex-kong/student-dashboard
+        strip_path: true
+    plugins:
+      - name: request-transformer
+        config:
+          add:
+            headers:
+              - "X-Student-Demo:dashboard"
+              - "X-Frontend-Channel:medewerkerportaal"
+      - name: response-transformer
+        config:
+          add:
+            headers:
+              - "X-Kong-Scenario:demo2-with-bff"

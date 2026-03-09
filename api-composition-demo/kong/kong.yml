@@ -1,0 +1,33 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: profile
+    url: http://profile:5000
+    routes:
+      - name: profile-route
+        paths:
+          - /profile
+
+  - name: grades
+    url: http://grades:5000
+    routes:
+      - name: grades-route
+        paths:
+          - /grades
+
+  - name: schedule
+    url: http://schedule:5000
+    routes:
+      - name: schedule-route
+        paths:
+          - /schedule
+
+  - name: alerts
+    url: http://alerts:5000
+    routes:
+      - name: alerts-route
+        paths:
+          - /alerts
+
+# Hier komt later de "kong-only" dashboardroute/pluginlogica

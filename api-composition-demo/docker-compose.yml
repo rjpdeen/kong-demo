@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+  kong:
+    image: kong/kong-gateway:3.9
+    container_name: kong-demo2
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_PROXY_LISTEN: 0.0.0.0:8000
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001
+      KONG_ADMIN_GUI_LISTEN: 0.0.0.0:8002
+      KONG_ADMIN_GUI_URL: http://localhost:8002
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_LOG_LEVEL: notice
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    volumes:
+      - ./kong/kong.yml:/kong/declarative/kong.yml:ro
+    depends_on:
+      - profile
+      - grades
+      - schedule
+      - alerts
+
+  profile:
+    build: ../shared/services
+    environment:
+      SERVICE_TYPE: profile
+      PORT: 5000
+
+  grades:
+    build: ../shared/services
+    environment:
+      SERVICE_TYPE: grades
+      PORT: 5000
+
+  schedule:
+    build: ../shared/services
+    environment:
+      SERVICE_TYPE: schedule
+      PORT: 5000
+
+  alerts:
+    build: ../shared/services
+    environment:
+      SERVICE_TYPE: alerts
+      PORT: 5000

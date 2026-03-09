@@ -1,0 +1,29 @@
+services:
+  kong:
+    volumes:
+      - ./kong/kong-with-bff.yml:/kong/declarative/kong.yml:ro
+    depends_on:
+      - profile
+      - grades
+      - schedule
+      - alerts
+      - bff
+    networks:
+      - default
+      - api-demo-net
+
+  bff:
+    build: ./bff
+    environment:
+      PORT: 5000
+      PROFILE_URL: http://profile:5000/data
+      GRADES_URL: http://grades:5000/data
+      SCHEDULE_URL: http://schedule:5000/data
+      ALERTS_URL: http://alerts:5000/data
+    networks:
+      - default
+      - api-demo-net
+
+networks:
+  api-demo-net:
+    external: true
