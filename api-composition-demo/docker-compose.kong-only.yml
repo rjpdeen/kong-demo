@@ -12,7 +12,7 @@ services:
       KONG_ADMIN_LISTEN: 0.0.0.0:8001
       KONG_LOG_LEVEL: info
       KONG_PLUGINS: bundled,pre-function
-      KONG_UNTRUSTED_LUA: on
+      KONG_UNTRUSTED_LUA: "on"
       KONG_UNTRUSTED_LUA_SANDBOX_REQUIRES: "resty.http,cjson.safe"
     volumes:
       - ./kong/kong-kong-only.yml:/kong/declarative/kong.yml:ro
